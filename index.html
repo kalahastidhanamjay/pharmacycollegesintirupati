@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy Colleges in Tirupati - Seat Availability Portal</title>
+    <meta name="description" content="Search pharmacy colleges in Tirupati, compare seat availability, fees, and admission details in one place.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="scrollProgress"></div>
+    </div>
+
+    <!-- Loading Animation -->
+    <div id="loader" class="loader-wrapper">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">Pharma<span>Seats</span></a>
+            
+            <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#colleges" class="nav-link">Colleges</a></li>
+                    <li><a href="#availability" class="nav-link">Seat Availability</a></li>
+                    <li><a href="#process" class="nav-link">Admission Process</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button id="themeToggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    </button>
+                    <a href="#availability" class="btn btn-primary btn-sm">Check Availability</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container hero-container">
+                <div class="hero-content fade-in">
+                    <span class="badge">Session 2026-2027</span>
+                    <h1>Find Pharmacy Colleges in <span class="highlight">Tirupati</span></h1>
+                    <p class="subtitle">Search colleges, compare seat availability, fees, and admission details in one place. Your journey to becoming a pharmacist starts here.</p>
+                    <div class="hero-buttons">
+                        <a href="#colleges" class="btn btn-primary">View Colleges</a>
+                        <a href="#availability" class="btn btn-outline">Check Seats</a>
+                    </div>
+                </div>
+                <div class="hero-image fade-in">
+                    <!-- Placeholder using a generic illustration -->
+                    <div class="image-placeholder">
+                        <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?q=80&w=600&auto=format&fit=crop" alt="Pharmacy Student" loading="lazy">
+                        <div class="floating-card glass">
+                            <span class="stat-number">1,200+</span>
+                            <span class="stat-label">Seats Available</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-bg-shapes"></div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="statistics">
+            <div class="container stats-container">
+                <div class="stat-item">
+                    <h2 class="counter" data-target="6">0</h2><span>+</span>
+                    <p>Colleges</p>
+                </div>
+                <div class="stat-item">
+                    <h2 class="counter" data-target="1200">0</h2><span>+</span>
+                    <p>Available Seats</p>
+                </div>
+                <div class="stat-item">
+                    <h2 class="counter" data-target="5000">0</h2><span>+</span>
+                    <p>Students</p>
+                </div>
+                <div class="stat-item">
+                    <h2 class="counter" data-target="98">0</h2><span>%</span>
+                    <p>Admissions Success</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- College Cards Section -->
+        <section id="colleges" class="colleges-section py-large">
+            <div class="container">
+                <div class="section-header text-center fade-in">
+                    <h2>Top Pharmacy Colleges in Tirupati</h2>
+                    <p>Explore leading institutions offering excellent pharmaceutical education.</p>
+                </div>
+                
+                <div class="college-grid" id="collegeGrid">
+                    <!-- Cards will be populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison Table Section -->
+        <section id="availability" class="comparison-section py-large bg-light">
+            <div class="container">
+                <div class="section-header text-center fade-in">
+                    <h2>Seat Availability & Comparison</h2>
+                    <p>Compare colleges based on courses, fees, and current seat availability.</p>
+                </div>
+                
+                <div class="table-responsive glass fade-in">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>College</th>
+                                <th>Course</th>
+                                <th>Seats</th>
+                                <th>Fees (Per Year)</th>
+                                <th>Hostel</th>
+                                <th>Transport</th>
+                                <th>Placement</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparisonBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admission Process -->
+        <section id="process" class="process-section py-large">
+            <div class="container">
+                <div class="section-header text-center fade-in">
+                    <h2>Admission Process</h2>
+                    <p>Step-by-step guide to secure your admission in top pharmacy colleges.</p>
+                </div>
+                
+                <div class="timeline">
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-icon">1</div>
+                        <div class="timeline-content">
+                            <h3>AP EAPCET</h3>
+                            <p>Appear and qualify for the AP EAPCET entrance examination.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-icon">2</div>
+                        <div class="timeline-content">
+                            <h3>Counselling Registration</h3>
+                            <p>Register for state-level counselling based on your rank.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-icon">3</div>
+                        <div class="timeline-content">
+                            <h3>College Selection</h3>
+                            <p>Exercise web options and prioritize colleges in Tirupati.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-icon">4</div>
+                        <div class="timeline-content">
+                            <h3>Seat Allotment</h3>
+                            <p>Check the allotted college and download the allotment order.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-icon">5</div>
+                        <div class="timeline-content">
+                            <h3>Admission</h3>
+                            <p>Report to the college with required documents and pay fees.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section py-large bg-light">
+            <div class="container">
+                <div class="section-header text-center fade-in">
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Find answers to common queries about pharmacy admissions.</p>
+                </div>
+                
+                <div class="faq-accordion fade-in">
+                    <div class="faq-item">
+                        <button class="faq-question">What is the eligibility for B.Pharm?</button>
+                        <div class="faq-answer">
+                            <p>Candidates must have passed 10+2 with Physics, Chemistry, and Biology/Mathematics with a minimum of 45% aggregate marks and qualify in AP EAPCET.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">How can I check management quota seats?</button>
+                        <div class="faq-answer">
+                            <p>Management quota seats (Category B) availability can be checked directly by contacting the respective college or viewing our detailed college profiles.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Are hostel facilities available in all colleges?</button>
+                        <div class="faq-answer">
+                            <p>Most prominent colleges provide hostel facilities for both boys and girls. You can check the specific hostel availability in our comparison table.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">What is the duration of Pharm.D?</button>
+                        <div class="faq-answer">
+                            <p>Pharm.D is a 6-year integrated course, which includes 5 years of academic study and 1 year of clinical internship.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Do these colleges offer placements?</button>
+                        <div class="faq-answer">
+                            <p>Yes, all top colleges in Tirupati have dedicated placement cells and conduct campus recruitment drives with major pharmaceutical companies.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Is fee reimbursement available?</button>
+                        <div class="faq-answer">
+                            <p>Yes, eligible students admitted through AP EAPCET counselling can avail fee reimbursement as per the AP State Government norms.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section py-large">
+            <div class="container">
+                <div class="contact-wrapper glass fade-in">
+                    <div class="contact-info">
+                        <h2>Get in Touch</h2>
+                        <p>Have questions about admissions or seat availability? Drop us a message!</p>
+                        <div class="info-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            <span>+91 98765 43210</span>
+                        </div>
+                        <div class="info-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            <span>info@pharmaseats-tirupati.in</span>
+                        </div>
+                        <div class="info-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span>Tirupati, Andhra Pradesh, India</span>
+                        </div>
+                    </div>
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" required pattern="[0-9]{10}">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" rows="4" required></textarea>
+                        </div>
+                        <div id="formMessage" class="form-message"></div>
+                        <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo">Pharma<span>Seats</span></a>
+                    <p class="footer-desc">The most comprehensive portal for discovering and applying to pharmacy colleges in Tirupati.</p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                        <a href="#" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+                        <a href="#" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#colleges">Browse Colleges</a></li>
+                        <li><a href="#availability">Seat Matrix</a></li>
+                        <li><a href="#process">Admissions</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to get updates on seat availability and counseling dates.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault();">
+                        <input type="email" placeholder="Your email address" required>
+                        <button class="btn btn-primary" type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 PharmaSeats Tirupati. All rights reserved.</p>
+                <div style="margin-top: 1rem; color: #9ca3af; font-size: 0.9rem; line-height: 1.5;">
+                    <p>Assignment done by: <strong>Kalahasti Himabindhu</strong></p>
+                    <p>Roll: 25AF1R0038 | 1st year B.Pharm | Krishna Teja Pharmacy College</p>
+                    <p style="margin-top: 0.5rem;"><a href="https://github.com/kalahastidhanamjay/pharmacycollegesintirupati" target="_blank" rel="noopener noreferrer" style="color: #60a5fa; text-decoration: none;">View Source Code on GitHub</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
